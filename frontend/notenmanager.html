@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Schulmanager - Notenmanager</title>
+    <link rel="stylesheet" href="styles/notenmanager.css" />
+    <script src="scripts/notenmanager.js" type="module"></script>
+  </head>
+
+  <body>
+    <div id="header"></div>
+
+<main class="page-layout">
+<div id="class-layout">
+  <h3>Klasse auswählen</h3>
+    <div class="toolbar">
+      <select name="classes" id="classes"></select>
+
+      <div class="edit-mode">
+          <span>Bearbeitungsmodus</span>
+
+          <label class="switch">
+              <input type="checkbox" id="toggle-edit">
+              <span class="slider"></span>
+          </label>
+      </div>
+  </div>
+</div>
+
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th colspan="2">1. Halbjahr</th>
+        <th></th>
+        <th colspan="2">2. Halbjahr</th>
+        <th></th>
+      </tr>
+      <tr>
+        <th>Fach</th>
+        <th>Schulaufgaben</th>
+        <th>Kurzarbeiten</th>
+        <th>Zwischennote</th>
+        <th>Schulaufgaben</th>
+        <th>Kurzarbeiten</th>
+        <th>Gesamtnote</th>
+      </tr>
+    </thead>
+    <tbody id="grade-list"></tbody>
+  </table>
+</div>
+</main>
+
+  </body>
+</html>
+

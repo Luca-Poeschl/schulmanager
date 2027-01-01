@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Header Layout & Struktur
+   ========================================================================== */
+
+/* Haupt-Container für den gesamten Header */
+.site-header {
+    width: 100%; /* Lässt den Header die volle Bildschirmbreite ausfüllen */
+    background-color: #f3f4f6; /* Setzt eine hellgraue Hintergrundfarbe */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); /* Fügt einen leichten Schatten unter dem Header hinzu */
+    overflow: hidden; /* Schneidet Inhalte ab, die über den Header hinausragen */
+}
+
+/* Innerer Container für die Ausrichtung der Inhalte */
+.header-container {
+    width: 100%; /* Nimmt die volle Breite des Eltern-Elements ein */
+    max-width: 100%; /* Verhindert, dass der Container breiter als 100% wird */
+    padding: 0 16px; /* Setzt den seitlichen Abstand auf 16 Pixel (oben/unten 0) */
+}
+
+/* ==========================================================================
+   Navigation (Main Nav)
+   ========================================================================== */
+
+/* Container für Logo und Links */
+.main-nav {
+    display: flex; /* Aktiviert das Flexbox-Layout für die Navigation */
+    align-items: center; /* Zentriert Logo und Links vertikal in einer Linie */
+    justify-content: space-between; /* Verteilt den Platz: Logo ganz links, Links ganz rechts */
+    height: 64px; /* Setzt die feste Höhe der Navigationsleiste auf 64 Pixel */
+    gap: 16px; /* Lässt 16 Pixel Abstand zwischen Logo-Bereich und Links-Bereich */
+    flex-wrap: nowrap; /* Verhindert, dass Elemente bei Platzmangel in eine neue Zeile rutschen */
+    overflow: hidden; /* Versteckt überstehende Elemente bei extrem kleinen Bildschirmen */
+}
+
+/* ==========================================================================
+   Logo Bereich
+   ========================================================================== */
+
+/* Link, der das Logo und den Text umschließt */
+.logo-link {
+    display: flex; /* Nutzt Flexbox, um Bild und Text nebeneinander anzuordnen */
+    align-items: center; /* Zentriert Bild und Text vertikal */
+    text-decoration: none; /* Entfernt die Standard-Unterstreichung für den Link */
+    flex-shrink: 0; /* Verhindert, dass das Logo schrumpft, wenn der Platz knapp wird */
+    min-width: 0; /* Erlaubt das Verkleinern in bestimmten Flex-Szenarien */
+}
+
+/* Das Logo-Bild */
+.logo-image {
+    height: 32px; /* Setzt die Höhe des Logos auf 32 Pixel */
+    width: auto; /* Passt die Breite automatisch ans Seitenverhältnis an */
+    flex-shrink: 0; /* Verhindert, dass das Bild gequetscht wird */
+}
+
+/* Der Text neben dem Logo */
+.logo-text {
+    margin-left: 8px; /* Setzt 8 Pixel Abstand zum Bild (links) */
+    font-size: 18px; /* Setzt die Schriftgröße für den Text */
+    font-weight: 600; /* Macht den Logo-Text halbfett */
+    color: #1f2937; /* Setzt eine dunkle Textfarbe (Dunkelgrau) */
+    white-space: nowrap; /* Verhindert, dass der Text in mehrere Zeilen umbricht */
+}
+
+/* Farbliche Hervorhebung innerhalb des Logo-Textes */
+.logo-highlight {
+    color: #2563eb; /* Setzt die Textfarbe auf das primäre Blau */
+}
+
+/* ==========================================================================
+   Navigations-Links
+   ========================================================================== */
+
+/* Container für alle Links auf der rechten Seite */
+.nav-links {
+    display: flex; /* Aktiviert Flexbox, um die Links nebeneinander anzuordnen */
+    align-items: center; /* Zentriert die Links vertikal */
+    justify-content: flex-end; /* Richtet alle Links bündig nach rechts aus */
+    gap: 16px; /* Setzt 16 Pixel Abstand zwischen den einzelnen Links */
+    font-weight: 500; /* Macht die Link-Texte leicht fett (Medium) */
+    flex-wrap: nowrap; /* Verhindert Zeilenumbrüche für die Links */
+    white-space: nowrap; /* Verhindert Umbrüche in den Link-Texten selbst */
+    flex-shrink: 1; /* Erlaubt, dass der Bereich schrumpft, wenn nötig */
+    min-width: 0; /* Verhindert, dass zu lange Links das Layout sprengen */
+    overflow: hidden; /* Schneidet ab, was zu breit wird */
+}
+
+/* Einzelner Navigations-Link */
+.nav-link {
+    color: #4b5563; /* Setzt ein mittleres Grau als Standardfarbe für den Link */
+    text-decoration: none; /* Entfernt die Unterstreichung */
+    transition: color 0.2s ease; /* Macht den Farbwechsel beim Hover fließend */
+    white-space: nowrap; /* Verhindert Zeilenumbrüche im Text des Links */
+    font-size: 15px; /* Setzt die Basis-Schriftgröße für die Links */
+    cursor: pointer;
+}
+
+/* Hover-Effekt (Beim Darüberfahren mit der Maus) */
+.nav-link:hover {
+    color: #2563eb; /* Wechselt die Textfarbe zum primären Blau */
+}
+
+/* ==========================================================================
+   Responsive Design (Tablets & Mobile Geräte)
+   ========================================================================== */
+
+/* Anpassungen für mittlere Bildschirme (bis 900 Pixel Breite) */
+@media (max-width: 900px) {
+    /* Reduziert die seitlichen Abstände des Headers */
+    .header-container {
+        padding: 0 12px;
+    }
+
+    /* Reduziert den Abstand zwischen Logo und Links */
+    .main-nav {
+        gap: 10px;
+    }
+
+    /* Reduziert den Abstand zwischen den einzelnen Links */
+    .nav-links {
+        gap: 10px;
+    }
+
+    /* Verkleinert den Logo-Text leicht */
+    .logo-text {
+        font-size: 16px;
+    }
+
+    /* Verkleinert die Links leicht */
+    .nav-link {
+        font-size: 14px;
+    }
+}
+
+/* Anpassungen für kleine Bildschirme (Smartphones bis 700 Pixel Breite) */
+@media (max-width: 700px) {
+    /* Verkleinert den Logo-Text noch weiter */
+    .logo-text {
+        font-size: 14px;
+    }
+
+    /* Verkleinert die Navigations-Links für kleine Displays */
+    .nav-link {
+        font-size: 13px;
+    }
+
+    /* Minimiert den Abstand zwischen den Links */
+    .nav-links {
+        gap: 8px;
+    }
+}
+
+@media (max-width: 420px) {
+    /* Verkleinert den Logo-Text noch weiter */
+    .logo-text {
+        display: none;
+    }
+}

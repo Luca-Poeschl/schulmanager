@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schulmanager - Dashboard</title>
+    <script src="scripts/dashboard.js" type="module"></script>
+    <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-layout dashboard-layout">
+        <div class="top-scroll-row">
+            <div class="card info-card" id="exam-layout"></div>
+            <div class="card info-card" id="appointment-layout"></div>
+        </div>
+
+        <section class="content-area" id="plan-layout">
+            <div class="card table-card dashboard-schedule-card">
+                <div class="dashboard-card-header">
+                    <h2>Stundenplan</h2>
+                </div>
+
+                <div class="dashboard-table-wrapper">
+                    <table class="dashboard-schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Zeit</th>
+                                <th>Alle</th>
+                                <th>Gruppe 1</th>
+                                <th>Gruppe 2</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboard-plan"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

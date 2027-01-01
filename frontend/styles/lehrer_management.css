@@ -1,0 +1,459 @@
+@import url("globals.css");
+
+/* ==========================================================================
+   Haupt-Layout (Dashboard Grid)
+   ========================================================================== */
+.page-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    grid-template-rows: min-content min-content min-content 1fr;
+    gap: 24px;
+    max-width: 1440px;
+    margin: 32px auto;
+    padding: 0 24px;
+    align-items: stretch; /* Zieht linke und rechte Spalte gleich lang */
+}
+
+#dashboard-info-layout {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
+    margin: 0;
+}
+
+/* Kachel-Grunddesign */
+#exam-layout, 
+#schoolyear-layout,
+#exam-change-layout, 
+#exam-grade-layout {
+    background: var(--surface-strong);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    padding: 24px;
+}
+
+/* ==========================================================================
+   3. Linke Spalte (Prüfungsübersicht)
+   ========================================================================== */
+#exam-layout {
+    grid-column: 1;
+    grid-row: 2 / 5;
+    display: flex;
+    flex-direction: column;
+}
+
+#exam-selection {
+    flex-shrink: 0; 
+    margin-bottom: 16px;
+}
+
+#exam-table {
+    flex-grow: 1; 
+    min-height: 0; 
+    overflow-y: auto; 
+    padding-right: 8px; 
+    /* NEU: Begrenzt die Höhe der Liste und zwingt sie zum Scrollen */
+    max-height: 65vh; 
+}
+
+#exam-table::-webkit-scrollbar {
+    width: 6px;
+}
+#exam-table::-webkit-scrollbar-track {
+    background: transparent;
+}
+#exam-table::-webkit-scrollbar-thumb {
+    background: var(--border-light);
+    border-radius: var(--radius-md);
+}
+
+/* ==========================================================================
+   4. Rechte Spalten (Detail- & Notenansicht)
+   ========================================================================== */
+#schoolyear-layout {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#schoolyear-layout p {
+    margin: 0;
+    padding: 12px 16px;
+    background-color: var(--bg-light);
+    border: 1px solid var(--border-light);
+    border-left: 4px solid var(--primary-blue);
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text);
+}
+
+#exam-change-layout {
+    grid-column: 2;
+    grid-row: 3;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    align-items: center;
+}
+
+#exam-grade-layout {
+    grid-column: 2;
+    grid-row: 4;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+#exam-grade-table {
+    flex-grow: 1; 
+    min-height: 0; 
+    overflow-y: auto; 
+    padding-right: 8px;
+    /* NEU: Begrenzt die Höhe der Notenliste und zwingt sie zum Scrollen */
+    max-height: 40vh; 
+}
+
+#exam-grade-table::-webkit-scrollbar {
+    width: 6px;
+}
+#exam-grade-table::-webkit-scrollbar-track {
+    background: transparent;
+}
+#exam-grade-table::-webkit-scrollbar-thumb {
+    background: var(--border-light);
+    border-radius: var(--radius-md);
+}
+
+/* ==========================================================================
+   5. Typografie & Formular-Elemente
+   ========================================================================== */
+h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 16px 0;
+    grid-column: 1 / -1; 
+}
+
+h5 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin: 0 0 8px 0;
+}
+
+select, 
+input[type="date"], 
+input[type="time"],
+input[type="text"] {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    color: var(--text);
+    background-color: var(--surface-strong);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    outline: none;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+select:focus, 
+input:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* ==========================================================================
+   6. Aktions-Buttons
+   ========================================================================== */
+button#update-test-info {
+    grid-column: 1 / -1;
+    justify-self: end;
+    background-color: var(--primary-blue);
+    color: #ffffff;
+    border: none;
+    padding: 10px 24px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    margin-top: 8px;
+}
+
+button#update-test-info:hover {
+    background-color: var(--primary-hover);
+}
+
+/* ==========================================================================
+   7. Dynamische Listen
+   ========================================================================== */
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Prüfungsliste */
+ul#exam-list li {
+    padding: 16px;
+    background-color: var(--bg-light); 
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+ul#exam-list li:hover {
+    border-color: var(--primary-blue);
+}
+
+ul#exam-list li[style*="background-color: rgb(37, 99, 235)"],
+ul#exam-list li[style*="background-color: #2563EB"] {
+    color: #ffffff !important;
+}
+
+/* Notenliste */
+ul#exam-grade-list li {
+    padding: 16px;
+    background-color: var(--surface-strong);
+    border: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column; 
+    align-items: flex-start;
+    gap: 12px; 
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border-radius: var(--radius-md);
+}
+
+ul#exam-grade-list li:hover {
+    border-color: var(--primary-blue);
+}
+
+/* Aktiver (blauer) Zustand der Schüler-Zeile */
+ul#exam-grade-list li[style*="background-color: rgb(37, 99, 235)"],
+ul#exam-grade-list li[style*="background-color: #2563EB"] {
+    color: #ffffff !important;
+}
+
+/* WICHTIG: Verhindert, dass die Schrift IN den Eingabefeldern bei blauer Zeile auch weiß wird */
+ul#exam-grade-list li[style*="background-color: rgb(37, 99, 235)"] input,
+ul#exam-grade-list li[style*="background-color: #2563EB"] input,
+ul#exam-grade-list li[style*="background-color: rgb(37, 99, 235)"] select,
+ul#exam-grade-list li[style*="background-color: #2563EB"] select {
+    color: #1f2937 !important; /* Dunkle Schrift für Inputs beibehalten */
+    background-color: #ffffff;
+}
+
+/* Macht die Labels auf dem blauen Hintergrund leicht transparent für einen edlen Look */
+ul#exam-grade-list li[style*="background-color: rgb(37, 99, 235)"] div label,
+ul#exam-grade-list li[style*="background-color: #2563EB"] div label {
+    color: rgba(255, 255, 255, 0.85); 
+}
+
+/* Styling für den unsichtbaren Button (Schülername) */
+ul#exam-grade-list li > button {
+    background: transparent; 
+    border: none; 
+    padding: 0; 
+    font-family: inherit; 
+    font-size: inherit; 
+    font-weight: inherit; 
+    color: inherit; 
+    cursor: pointer; 
+    text-align: left; 
+    outline: none; 
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+/* Styling für deaktivierte Formularfelder und Buttons */
+#exam-grade-list button:disabled, 
+#update-test-info:disabled, 
+#test-date:disabled,
+#test-roomnumber:disabled,
+#test-start-time:disabled,
+#test-end-time:disabled,
+select:disabled {
+    cursor: not-allowed !important; 
+    color: var(--muted) !important; 
+    opacity: 0.5 !important;        
+}
+
+/* ==========================================================================
+   8. Innere Felder (Noten-Eingabe, Halbjahr & Speichern)
+   ========================================================================== */
+ul#exam-grade-list li div {
+    display: flex; 
+    flex-direction: row;
+    align-items: center; 
+    flex-wrap: wrap; 
+    
+    /* NEU: Wir setzen gap auf 0 und steuern die Abstände manuell für perfekte Gruppierungen */
+    gap: 0; 
+    
+    width: 100%; 
+    padding-top: 16px;
+    border-top: 1px dashed var(--border-light); 
+}
+
+/* Trennlinie wird leicht transparent-weiß im aktiven Zustand */
+ul#exam-grade-list li[style*="background-color: rgb(37, 99, 235)"] div,
+ul#exam-grade-list li[style*="background-color: #2563EB"] div {
+    border-top-color: rgba(255, 255, 255, 0.3); 
+}
+
+/* Allgemeine Label-Styles */
+ul#exam-grade-list li div label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    white-space: nowrap; 
+    cursor: pointer; 
+}
+
+/* --- NEU: Manuelle Abstände für perfekte optische Gruppierung --- */
+
+ul#exam-grade-list li div label:nth-of-type(1) {
+    margin-right: 12px; /* Abstand zwischen "NOTE" und dem Eingabefeld */
+}
+
+ul#exam-grade-list li div input[type="number"] {
+    width: 80px; 
+    padding: 8px 10px;
+    text-align: center;
+    font-weight: 600;
+    color: var(--text); 
+    margin-right: 32px; /* Großer Abstand nach der Note, um sie klar vom Halbjahr zu trennen */
+}
+
+ul#exam-grade-list li div label:nth-of-type(2) {
+    margin-right: 12px; /* Abstand zwischen "GÜLTIGKEITS-HALBJAHR" und dem Dropdown */
+}
+
+ul#exam-grade-list li div select {
+    width: 180px; 
+    padding: 8px 10px; 
+}
+
+/* Styling für den Speichern-Button */
+ul#exam-grade-list li div button {
+    background-color: var(--surface-strong);
+    color: var(--primary-blue);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.2s ease;
+    
+    /* NEU: Fester Abstand zum Dropdown (statt 'auto') */
+    margin-left: 32px; 
+}
+
+ul#exam-grade-list li div button:hover:not(:disabled) {
+    box-shadow: var(--shadow-popover);
+    transform: translateY(-1px);
+    border-color: var(--primary-blue);
+}
+
+/* ==========================================================================
+   9. Responsive Anpassungen (Mobile Layout)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .page-layout {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    #exam-layout {
+        position: static; 
+        height: auto; 
+        max-height: 450px; 
+        order: 1; 
+    }
+    
+    #schoolyear-layout {
+        order: 2;
+    }
+    
+    #exam-change-layout {
+        order: 3; 
+        grid-template-columns: 1fr 1fr; 
+    }
+
+    #exam-grade-layout {
+        order: 4; 
+        max-height: 500px; 
+    }
+}
+
+@media (max-width: 600px) {
+    #exam-change-layout {
+        grid-template-columns: 1fr; 
+    }
+    
+    /* Auf sehr kleinen Handys ordnen wir die Zeile wieder sauber untereinander an */
+    ul#exam-grade-list li div {
+        flex-direction: column;
+        align-items: stretch; /* Zieht alle Felder auf die volle Breite */
+        gap: 0; /* Wir steuern die Abstände jetzt gezielt nach unten */
+    }
+    
+    /* Desktop-Seitenabstände entfernen und Abstand nach unten (zum Input) setzen */
+    ul#exam-grade-list li div label:nth-of-type(1),
+    ul#exam-grade-list li div label:nth-of-type(2) {
+        margin-right: 0;
+        margin-bottom: 6px; 
+    }
+    
+    /* Großzügiger Abstand nach dem Noten-Eingabefeld */
+    ul#exam-grade-list li div input[type="number"] {
+        width: 100%; 
+        margin-right: 0;
+        margin-bottom: 24px; 
+    }
+    
+    /* Großzügiger Abstand nach dem Halbjahr-Dropdown */
+    ul#exam-grade-list li div select {
+        width: 100%;
+        margin-bottom: 24px; 
+    }
+    
+    /* Button nimmt die volle Breite ein, seitlicher Desktop-Abstand wird gelöscht */
+    ul#exam-grade-list li div button {
+        width: 100%; 
+        margin-left: 0; 
+    }
+}
+
+/* ==========================================================================
+   10. Fehlermeldungen (Alerts)
+   ========================================================================== */
+/* Zwingt den Prüfungs-Alert in eine eigene Zeile über den 4 Inputs */
+#exam-change-layout #changeExamAlert {
+    grid-column: 1 / -1; 
+    margin-bottom: 4px; 
+}
+
+/* Gibt dem Noten-Alert etwas Abstand zur Liste darunter */
+#changeGradeAlert {
+    margin-bottom: 16px;
+}

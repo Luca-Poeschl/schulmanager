@@ -1,0 +1,413 @@
+@import url("globals.css"); /* Importiert globale CSS-Variablen und Basis-Stile */
+
+/* ==========================================================================
+   Basis Layout & Container
+   ========================================================================== */
+
+.page-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    padding: 0 24px 24px;
+}
+
+#class-layout,
+.table-wrapper {
+    width: calc(100% - 48px); /* Berechnet die Breite auf 100% minus den seitlichen Abständen (2x 24px) */
+    margin: 0 24px 24px; /* Setzt den äußeren Abstand: oben 0, rechts/links 24px, unten 24px */
+}
+
+.page-layout > #class-layout,
+.page-layout > .table-wrapper {
+    width: 100%;
+    margin: 0;
+}
+
+#class-layout {
+    display: flex; /* Aktiviert das Flexbox-Layout für den Container */
+    flex-direction:column; /* Ordnet die inneren Elemente untereinander an */
+    gap: 14px; /* Setzt einen Abstand von 14 Pixeln zwischen den Elementen */
+    padding: 26px 28px; /* Setzt den inneren Abstand auf 26px oben/unten und 28px rechts/links */
+    background: var(--surface); /* Setzt die Hintergrundfarbe auf die definierte Oberflächen-Variable */
+    backdrop-filter: blur(10px); /* Erzeugt einen Unschärfe-Effekt (Glas-Effekt) für den Hintergrund */
+    border: 1px solid rgba(255, 255, 255, 0.7); /* Fügt einen leicht transparenten, weißen Rahmen hinzu */
+    border-radius: var(--radius-xl); /* Rundet die Ecken stark ab (basierend auf der Variable) */
+    box-shadow: var(--shadow); /* Fügt dem Container einen Standard-Schatten hinzu */
+}
+
+/* ==========================================================================
+   Klassen-Auswahl (Top Controls)
+   ========================================================================== */
+
+#class-layout h3 {
+    font-size: 1.35rem; /* Setzt die Schriftgröße der Überschrift */
+    font-weight: 700; /* Macht die Überschrift fett */
+    letter-spacing: 0.2px; /* Erhöht den Zeichenabstand leicht für bessere Lesbarkeit */
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: right;
+}
+
+.edit-mode {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#classes {
+    width: min(320px, 100%); /* Nimmt 320px Breite ein, außer der Platz ist kleiner (dann 100%) */
+    padding: 14px 16px; /* Setzt den inneren Abstand im Dropdown-Feld */
+    font-size: 1rem; /* Setzt die Schriftgröße im Dropdown-Feld auf Standardgröße */
+    border: 1px solid var(--line); /* Zieht einen Rahmen in der definierten Linienfarbe */
+    border-radius: 14px; /* Rundet die Ecken des Dropdown-Felds ab */
+    background: var(--surface-strong); /* Setzt eine etwas kräftigere Hintergrundfarbe */
+    color: var(--text); /* Setzt die Textfarbe für die Auswahl */
+    outline: none; /* Entfernt den Standard-Fokusrahmen des Browsers */
+    transition: border-color 0.2s ease, box-shadow 0.2s ease; /* Macht Änderungen von Rahmen und Schatten fließend */
+    box-shadow: var(--shadow-soft); /* Fügt dem Feld einen weichen Schatten hinzu */
+}
+
+
+@media (hover: hover) {
+    #classes:hover {
+        border-color: #bfd3ea; /* Ändert die Rahmenfarbe leicht beim Darüberfahren mit der Maus */
+    }
+}
+
+#classes:focus {
+    border-color: var(--primary); /* Ändert die Rahmenfarbe zur Primärfarbe, wenn das Feld aktiv ist */
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12); /* Erzeugt einen leuchtenden blauen Fokus-Ring */
+}
+
+/* ==========================================================================
+   Tabellen-Container (Wrapper)
+   ========================================================================== */
+
+.table-wrapper {
+    background: var(--surface); /* Setzt den Hintergrund des Tabellen-Containers */
+    backdrop-filter: blur(10px); /* Erzeugt auch hier den Glas-Effekt */
+    border-radius: var(--radius-xl); /* Rundet die Ecken des Containers ab */
+    box-shadow: var(--shadow); /* Fügt einen Standard-Schatten hinzu */
+    border: 1px solid rgba(255, 255, 255, 0.7); /* Zieht einen transparent weißen Rahmen */
+    padding: 18px 0; /* Setzt inneren Abstand (18px oben/unten, 0 links/rechts) */
+    overflow-x: auto; /* Erlaubt horizontales Scrollen, falls die Tabelle zu breit wird */
+    position: relative; /* Bildet den Bezugspunkt für absolut positionierte innere Elemente */
+}
+
+/* ==========================================================================
+   Tabellen-Struktur (Table)
+   ========================================================================== */
+
+table {
+    width: 100%; /* Lässt die Tabelle die volle Breite des Wrappers nutzen */
+    min-width: 900px; /* Erzwingt eine Mindestbreite, damit Notenspalten nicht gequetscht werden */
+    border-collapse: separate; /* Erlaubt abgerundete Ecken bei einzelnen Zellen */
+    border-spacing: 0; /* Entfernt den Abstand zwischen den Tabellenzellen */
+    table-layout: fixed; /* Beschleunigt das Rendering und hält Spaltenbreiten stabil */
+}
+
+th,
+td {
+    text-align: center; /* Zentriert den Text in allen Tabellenzellen */
+    padding: 14px 10px; /* Setzt den inneren Abstand in allen Zellen */
+}
+
+/* ==========================================================================
+   Tabellen-Kopf (Thead)
+   ========================================================================== */
+
+/* Oberste Kopfzeile (Überkategorien wie "Mündlich", "Schriftlich") */
+thead tr:first-child th {
+    background: transparent; /* Macht den Hintergrund der obersten Kopfzellen transparent */
+    color: var(--muted); /* Setzt eine gedämpfte Textfarbe */
+    font-size: 0.95rem; /* Setzt eine leicht verkleinerte Schriftgröße */
+    font-weight: 700; /* Macht den Text fett */
+    text-transform: uppercase; /* Schreibt den Text in Großbuchstaben (Versalien) */
+    letter-spacing: 0.4px; /* Erhöht den Zeichenabstand für einen modernen Look */
+    padding: 18px 12px 10px; /* Setzt spezifische Abstände für die oberste Kopfzeile */
+    border: none; /* Entfernt alle Rahmenlinien von diesen Zellen */
+}
+
+/* Farblich hervorgehobene Spalten in der obersten Kopfzeile (z.B. "Schriftlich" oder "Gesamt") */
+thead tr:first-child th:nth-child(2),
+thead tr:first-child th:nth-child(4) {
+    background: var(--primary-soft); /* Setzt einen weichen blauen Hintergrund */
+    color: var(--primary-dark); /* Setzt eine dunklere blaue Textfarbe */
+    border-radius: 14px 14px 0 0; /* Rundet nur die oberen beiden Ecken dieser Spalten ab */
+}
+
+/* Zweite Kopfzeile (Eigentliche Spaltenüberschriften) */
+thead tr:nth-child(2) th {
+    background: #f8fbff; /* Setzt eine sehr helle blaue Hintergrundfarbe */
+    color: #334155; /* Setzt ein dunkles Graublau als Textfarbe */
+    font-size: 0.9rem; /* Setzt die Schriftgröße leicht kleiner als normal */
+    font-weight: 700; /* Macht die Überschriften fett */
+    border-top: 1px solid var(--line-soft); /* Zieht eine dünne obere Trennlinie */
+    border-bottom: 1px solid var(--line); /* Zieht eine kräftigere untere Trennlinie */
+    min-width: 90px; /* Erzwingt eine Mindestbreite von 90px für jede Spalte */
+}
+
+/* Fixierte Spalte (Fächernamen) in der zweiten Kopfzeile */
+thead tr:nth-child(2) th:first-child {
+    position: sticky; /* Lässt die Zelle beim Scrollen an Ort und Stelle "kleben" */
+    left: 0; /* Fixiert die Zelle ganz links am Rand */
+    z-index: 3; /* Hält die Kopfzeile über dem normalen Tabelleninhalt und der klebenden Spalte */
+    width: 170px; /* Legt die Breite fest auf 170 Pixel */
+    min-width: 170px; /* Sichert die Mindestbreite von 170 Pixeln ab */
+    text-align: left; /* Richtet den Fächernamen linksbündig aus */
+    box-shadow: 2px 0 0 var(--line); /* Zieht einen Schatten nach rechts als visuelle Trennung beim Scrollen */
+}
+
+/* Letzte Zelle in der zweiten Kopfzeile */
+thead tr:nth-child(2) th:last-child {
+    border-top-right-radius: var(--radius-lg); /* Rundet die Ecke oben rechts ab */
+}
+
+/* Hervorhebung bestimmter Spalten (z.B. Durchschnitt) in der zweiten Kopfzeile */
+thead tr:nth-child(2) th:nth-child(4),
+thead tr:nth-child(2) th:nth-child(7) {
+    background: var(--primary-soft); /* Setzt einen weicheren blauen Hintergrund */
+    color: var(--primary-dark); /* Setzt eine dunklere blaue Textfarbe */
+}
+
+/* ==========================================================================
+   Tabellen-Körper (Tbody)
+   ========================================================================== */
+
+tbody td {
+    min-width: 90px; /* Sichert eine Mindestbreite von 90px für alle Notenzellen ab */
+    background: rgba(255, 255, 255, 0.72); /* Setzt einen leicht transparenten weißen Hintergrund */
+    border-bottom: 1px solid var(--line-soft); /* Zieht eine dünne Linie unter jede Zelle */
+    color: var(--text); /* Verwendet die Standard-Textfarbe */
+    font-size: 0.92rem; /* Setzt die Schriftgröße leicht kleiner */
+    transition: 0.18s ease; /* Macht eventuelle Farbänderungen (wie Hover) weich */
+    vertical-align: middle; /* Zentriert Inhalte (wie Input-Felder) vertikal in der Zelle */
+}
+
+/* Fixierte erste Spalte (Fächernamen) im Tabellenrumpf */
+tbody td:first-child {
+    position: sticky; /* Lässt den Fächernamen beim horizontalen Scrollen "kleben" */
+    left: 0; /* Fixiert ihn ganz links */
+    z-index: 2; /* Hält die Fächerspalte über den scrollenden Notenzellen */
+    width: 170px; /* Setzt die Breite der Fächerspalte auf 170 Pixel */
+    min-width: 170px; /* Sichert diese Breite ab */
+    text-align: left; /* Richtet die Fächernamen linksbündig aus */
+    font-weight: 700; /* Macht die Fächernamen fett */
+    color: #0f172a; /* Setzt eine sehr dunkle Textfarbe für den Fächernamen */
+    white-space: normal; /* Erlaubt Zeilenumbrüche, falls der Fachname zu lang ist */
+    word-break: break-word; /* Bricht zu lange Wörter notfalls um */
+    line-height: 1.25; /* Reduziert den Zeilenabstand für mehrzeilige Fächernamen */
+    background: #ffffff; /* Setzt einen deckend weißen Hintergrund, damit Noten beim Scrollen verdeckt werden */
+    box-shadow: 2px 0 0 var(--line-soft); /* Zieht eine feine Trennlinie nach rechts als Scroll-Rand */
+}
+
+/* Hervorhebung bestimmter Ergebnis-Spalten im Tabellenrumpf */
+tbody td:nth-child(4),
+tbody td:nth-child(7) {
+    background: var(--primary-soft); /* Setzt einen zarten blauen Hintergrund für Gesamtnote/Schnitt */
+}
+
+/* Textformatierung für wichtige Ergebnis-Spalten */
+tbody td:nth-child(4),
+tbody td:nth-child(7) {
+    color: #0f172a; /* Setzt eine sehr dunkle Textfarbe */
+    font-weight: 800; /* Macht das Ergebnis extrem fett */
+}
+
+/* Letzte Zelle in der letzten Zeile unten rechts */
+tbody tr:last-child td:last-child {
+    border-bottom-right-radius: var(--radius-lg); /* Rundet die Ecke unten rechts für die Tabelle ab */
+}
+
+/* ==========================================================================
+   Noten-Eingabefelder (Inputs & Selects)
+   ========================================================================== */
+
+tbody td > input,
+tbody td > select {
+    width: 100%; /* Lässt das Feld die gesamte Breite der Tabellenzelle füllen */
+    min-width: 0; /* Verhindert, dass das Feld sein übergeordnetes Grid sprengt */
+    padding: 6px 8px; /* Setzt die inneren Abstände des Eingabefeldes */
+    font-size: 0.85rem; /* Setzt die Schriftgröße für die Eingabe etwas kleiner */
+    border: 1px solid var(--line); /* Zieht einen Standard-Rahmen um das Eingabefeld */
+    border-radius: var(--radius-sm); /* Rundet die Ecken des Eingabefeldes leicht ab */
+    background: #fff; /* Setzt die Hintergrundfarbe des Eingabefeldes auf Weiß */
+    color: var(--text); /* Setzt die Textfarbe für die Eingabe */
+}
+
+tbody td > input:focus,
+tbody td > select:focus {
+    outline: none; /* Entfernt den Standard-Fokusrahmen des Browsers */
+    border-color: var(--primary); /* Ändert den Rahmen beim Anklicken zur Primärfarbe (blau) */
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); /* Erzeugt einen sanften, blauen Fokus-Ring um das Feld */
+}
+
+/* ==========================================================================
+   Noten-Listen & Grid-Eingaben (ul.flex)
+   ========================================================================== */
+
+ul,
+ol {
+    list-style: none; /* Entfernt Aufzählungszeichen (Punkte) aus allen Listen */
+}
+
+/* Container für Notenblöcke (z.B. mehrere kleine Noten in einem Fach) */
+ul.flex {
+    display: grid; /* Aktiviert das Grid-Layout für die Liste */
+    grid-template-columns: repeat(2, minmax(min-content, 1fr)); /* Erzeugt 2 Spalten, die sich dem Platz anpassen, aber nicht kleiner als ihr Inhalt werden */
+    gap: 4px; /* Setzt einen Abstand von 4 Pixeln zwischen den Noten-Zellen */
+    width: 100%; /* Lässt das Grid die volle Breite der Tabellenzelle ausfüllen */
+}
+
+/* Einzelne Noten-Zelle (Pille) in der Grid-Liste */
+ul.flex li {
+    display: flex; /* Nutzt Flexbox innerhalb der kleinen Noten-Zelle */
+    align-items: center; /* Zentriert Inhalt (Note und Löschen-Button) vertikal */
+    gap: 4px; /* Lässt 4 Pixel Platz zwischen Note und Button */
+    min-width: 0; /* Verhindert das Ausbrechen aus dem Grid */
+    min-height: 28px; /* Sichert eine minimale Klick-Größe ab */
+    padding: 2px 4px; /* Setzt minimale innere Abstände in der Noten-Pille */
+    background-color: #edf2f7; /* Setzt einen grauen Hintergrund für die Pille */
+    color: #2d3748; /* Setzt ein dunkles Grau für den Text in der Pille */
+    border: 1px solid #cbd5e0; /* Zieht einen Rahmen um die Pille */
+    border-radius: 6px; /* Rundet die Ecken der Pille ab */
+}
+
+/* Das eigentliche Textfeld für die Note innerhalb der Pille */
+ul.flex li input {
+    flex: 1 1 auto; /* Lässt das Textfeld den verfügbaren Platz neben dem Button ausfüllen */
+    min-width: 12px; /* Sichert eine Mindestbreite ab, damit das Feld nicht verschwindet */
+    width: 100%; /* Zwingt das Feld auf volle Breite (soweit durch flex erlaubt) */
+    border: none; /* Entfernt den Rahmen des Input-Feldes */
+    background: transparent; /* Macht den Hintergrund unsichtbar, damit die Pille sichtbar bleibt */
+    font-weight: 700; /* Macht die eingetragene Note fett */
+    color: inherit; /* Übernimmt die Textfarbe von der Pille */
+    text-align: center; /* Zentriert die Note im Feld */
+    outline: none; /* Entfernt den Fokus-Rahmen */
+    font-size: inherit; /* Übernimmt die Schriftgröße aus dem Elternelement */
+    padding: 0; /* Entfernt innere Abstände des Input-Feldes */
+    box-shadow: none; /* Verhindert Schatten beim Fokus */
+}
+
+/* Button zum Löschen/Bearbeiten der Note in der Pille */
+ul.flex li button {
+    flex: 0 0 auto; /* Verhindert, dass der Button wächst oder schrumpft */
+    width: 18px; /* Setzt die Breite des kleinen Buttons auf 18 Pixel */
+    height: 18px; /* Setzt die Höhe des kleinen Buttons auf 18 Pixel */
+    padding: 0; /* Entfernt innere Abstände im Button */
+    font-size: 0.65rem; /* Setzt eine winzige Schriftgröße für das (x) Icon */
+    line-height: 1; /* Verhindert eine Verschiebung durch Zeilenabstand */
+    border: none; /* Entfernt den Button-Rahmen */
+    border-radius: 4px; /* Rundet den Button leicht ab */
+    cursor: pointer; /* Zeigt den Hand-Cursor beim Darüberfahren an */
+    display: inline-flex; /* Nutzt Flexbox zur Zentrierung im Button */
+    align-items: center; /* Zentriert das Icon vertikal */
+    justify-content: center; /* Zentriert das Icon horizontal */
+}
+
+/* ==========================================================================
+   Aktions-Buttons (z.B. '+' zum Hinzufügen)
+   ========================================================================== */
+
+tbody td button {
+    width: 28px; /* Setzt die Breite des Plus-Buttons auf 28 Pixel */
+    height: 28px; /* Setzt die Höhe des Plus-Buttons auf 28 Pixel */
+    padding: 0; /* Entfernt innere Abstände */
+    border: none; /* Entfernt den Rahmen */
+    border-radius: var(--radius-sm); /* Rundet die Ecken leicht ab */
+    background: var(--primary-soft); /* Setzt einen weichen blauen Hintergrund */
+    color: var(--primary); /* Setzt eine kräftige blaue Textfarbe für das Plus-Icon */
+    font-size: 1rem; /* Setzt die Schriftgröße für das Icon */
+    font-weight: 700; /* Macht das Icon fett */
+    line-height: 1; /* Verhindert Verschiebungen */
+    cursor: pointer; /* Zeigt den Hand-Cursor an */
+    display: inline-flex; /* Nutzt Flexbox zur Zentrierung */
+    align-items: center; /* Zentriert vertikal */
+    justify-content: center; /* Zentriert horizontal */
+    transition: 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease; /* Macht alle Zustandsänderungen fließend */
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.12); /* Erzeugt einen zarten Schatten unter dem Button */
+}
+
+@media (hover: hover) {
+    tbody td button:hover {
+        background: var(--primary); /* Wechselt die Hintergrundfarbe zu kräftigem Blau beim Darüberfahren */
+        color: #ffffff; /* Wechselt die Textfarbe auf Weiß beim Darüberfahren */
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2); /* Vergrößert den Schatten für einen Hebe-Effekt */
+    }
+}
+
+tbody td button:active {
+    background: var(--primary); /* Wechselt die Farbe auf mobilen Geräten beim Antippen */
+    color: #ffffff; /* Ändert das Icon auf Weiß beim Antippen */
+    transform: scale(0.94); /* Drückt den Button beim Klicken/Tippen optisch leicht ein */
+}
+
+tbody td button:focus-visible {
+    outline: 2px solid rgba(37, 99, 235, 0.35); /* Setzt einen sichtbaren blauen Fokus-Ring bei Tastatur-Navigation */
+    outline-offset: 2px; /* Setzt den Ring etwas vom Button ab */
+}
+
+/* ==========================================================================
+   Leerer Zustand (Empty State) für Notenlisten
+   ========================================================================== */
+
+#grade-list:empty::before {
+    content: "Noch keine Noten vorhanden."; /* Zeigt diesen Text an, wenn die Liste leer ist */
+    display: block; /* Nimmt als Block-Element eine eigene Zeile ein */
+    text-align: center; /* Zentriert den Text */
+    padding: 28px; /* Setzt großzügige innere Abstände um den Text */
+    color: var(--muted); /* Macht den Text gedämpft/grau */
+    font-size: 1rem; /* Setzt die Schriftgröße auf den Standardwert */
+    background: white; /* Gibt dem Platzhalter einen weißen Hintergrund */
+    border-radius: 14px; /* Rundet die Ecken der Platzhalter-Box ab */
+    margin-top: 12px; /* Setzt Abstand nach oben zur vorherigen Zeile */
+}
+
+/* ==========================================================================
+   Responsive Design (Mobile Geräte)
+   ========================================================================== */
+
+/* Standardmäßig wird die kurze Fach-Abkürzung ausgeblendet */
+.subject-abbreviation {
+    display: none; /* Versteckt die Abkürzung auf großen Bildschirmen */
+}
+
+/* Einstellungen für kleine Bildschirme (bis 550 Pixel Breite) */
+@media (max-width: 550px) {
+    .page-layout {
+        gap: 16px;
+        padding: 0 16px 16px;
+    }
+
+    
+    /* Passt die fixierte linke Spalte (Fachnamen) an */
+    thead tr:first-child th:first-child,
+    thead tr:nth-child(2) th:first-child,
+    tbody td:first-child {
+        width: 70px; /* Reduziert die Breite der Spalte drastisch auf 70 Pixel */
+        min-width: 70px; /* Erzwingt die kleine Breite */
+        max-width: 70px; /* Verhindert, dass die Spalte größer wird */
+        padding: 14px 4px; /* Reduziert den inneren Abstand auf 4px links/rechts */
+        text-align: center; /* Zentriert die Fächer-Abkürzungen, da sie kurz sind */
+        white-space: nowrap; /* Verhindert, dass der kurze Text umbricht */
+        overflow: hidden; /* Schneidet alles ab, was über die 70px hinausragt */
+    }
+
+    /* Versteckt den ausgeschriebenen Fachnamen auf dem Handy */
+    .subject-name {
+        display: none; /* Schaltet den langen Text unsichtbar */
+    }
+
+    /* Zeigt stattdessen die kurze Abkürzung (z.B. "Ma" statt "Mathematik") */
+    .subject-abbreviation {
+        display: block; /* Macht das Span-Element mit der Abkürzung sichtbar */
+        font-weight: 800; /* Macht die Abkürzung sehr fett */
+        font-size: 15px; /* Setzt eine gut lesbare Schriftgröße für die Abkürzung */
+    }
+}

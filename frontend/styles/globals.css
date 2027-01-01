@@ -1,0 +1,195 @@
+@import url("header.css"); /* Importiert die Styles für den Header */
+@import url("error.css"); /* Importiert die Styles für die Fehlerseite */
+
+/* Neue Klasse für Fehler (Rot) */
+.alert-error {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+}
+
+/* Neue Klasse für Erfolg (Grün) */
+.alert-success {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #4ade80;
+}
+
+/* Gemeinsames Grundlayout für Statusmeldungen */
+#changeSchoolyearAlert,
+#changeExamAlert,
+#changeGradeAlert,
+#loginAlert {
+    border-radius: var(--radius-md, 8px);
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    width: 100%;
+    box-sizing: border-box;
+    opacity: 1;
+    cursor: default;
+}
+
+/* ==========================================================================
+   CSS Reset & Globale Regeln
+   ========================================================================== */
+
+* {
+    box-sizing: border-box; /* Zählt Rahmen und inneren Abstand zur Breite/Höhe des Elements dazu */
+    margin: 0; /* Entfernt die Standard-Außenabstände aller Elemente */
+    padding: 0; /* Entfernt die Standard-Innenabstände aller Elemente */
+}
+
+/* ==========================================================================
+   CSS Variablen (Farbpalette & Design-System)
+   ========================================================================== */
+
+:root {
+    --surface: rgba(255, 255, 255, 0.82); /* Leicht transparenter weißer Hintergrund (Glas-Effekt) */
+    --surface-strong: #ffffff; /* Deckender weißer Hintergrund für hervorgehobene Bereiche */
+    --text: #1e293b; /* Dunkles Blaugrau für den Haupttext */
+    --muted: #64748b; /* Mittleres Blaugrau für gedämpften Text (z.B. Beschreibungen) */
+    --line: #dbe4ee; /* Helles Blaugrau für Standard-Rahmenlinien */
+    --line-soft: #edf2f7; /* Sehr helles Grau für zarte Trennlinien */
+    --primary: #2563eb; /* Kräftiges Blau als Primärfarbe (z.B. für Buttons, Links) */
+    --primary-dark: #1d4ed8; /* Dunkleres Blau für Hover-Effekte oder Kontraste */
+    --primary-soft: #dbeafe; /* Sehr helles Blau für Hintergründe von primären Elementen */
+    --shadow: 0 10px 30px rgba(15, 23, 42, 0.08); /* Großer, weicher Standard-Schatten */
+    --shadow-soft: 0 2px 8px rgba(15, 23, 42, 0.04); /* Kleiner, dezenter Schatten für feine Details */
+    --radius-xl: 24px; /* Sehr starke Abrundung der Ecken */
+    --radius-lg: 16px; /* Starke Abrundung der Ecken */
+    --radius-md: 12px; /* Mittlere Abrundung der Ecken */
+    --radius-sm: 8px; /* Leichte Abrundung der Ecken */
+    --primary-blue: #3B82F6; /* Alias für Verwaltungsseiten */
+    --primary-hover: #2563EB;
+    --bg-light: #F4F7F9;
+    --border-light: #E2E8F0;
+    --shadow-popover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* ==========================================================================
+   Basis Body Styling
+   ========================================================================== */
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; /* Setzt die Standard-Schriftarten (System-Fonts) */
+    background-color: #f4f7f9; /* Setzt einen sehr hellen bläulich-grauen Hintergrund für die gesamte Seite */
+    color: var(--text); /* Verwendet die Textfarben-Variable als Standard */
+    line-height: 1.4; /* Setzt den Zeilenabstand für bessere Lesbarkeit */
+    visibility: hidden; /* Seite ist initial unsichtbar (verhindert "Flicker" beim Laden) */
+    opacity: 0; /* Startet vollständig transparent für Fade-in-Effekt */
+    transition: opacity 0.15s ease-in; /* Animiert nur die Deckkraft für sanftes Einblenden */
+}
+
+/* ==========================================================================
+   Globale Struktur-Elemente
+   ========================================================================== */
+
+#header {
+    width: 100%; /* Lässt den Header die volle Breite des Bildschirms einnehmen */
+    margin-bottom: 24px; /* Setzt einen globalen Abstand von 24px unterhalb des Headers */
+}
+
+.dashboard-overview {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 20px;
+    background: var(--surface-strong);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+}
+
+.dashboard-user-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+
+.dashboard-info-text,
+.dashboard-info-date {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.dashboard-info-text {
+    color: var(--text);
+}
+
+.dashboard-info-date {
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+@media (max-width: 1500px) {
+    .dashboard-overview {
+        padding: 12px 14px;
+    }
+
+    .dashboard-info-date {
+        font-size: 12px;
+    }
+}
+
+
+/* Wiederverwendbare Anzeige-Helfer */
+.hidden {
+    display: none;
+}
+
+.visible {
+    display: block;
+}
+
+/* ==========================================================================
+   Wiederverwendbare Switch & Slider Komponenten (Toggles)
+   ========================================================================== */
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: #ccc;
+    transition: 0.3s;
+    border-radius: 24px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+/* aktiv (eingeschaltet) */
+.switch input:checked + .slider {
+    background-color: #4a7dff;
+}
+
+.switch input:checked + .slider:before {
+    transform: translateX(20px);
+}

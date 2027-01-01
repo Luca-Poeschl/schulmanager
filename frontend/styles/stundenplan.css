@@ -1,0 +1,339 @@
+@import url("globals.css"); /* Importiert globale Stile aus der globals.css Datei */
+@import url("dashboard-shared.css");
+
+/* ==========================================================================
+   Basis Layout
+   ========================================================================== */
+
+body {
+    min-height: 100vh; /* Sorgt dafür, dass der Body mindestens die volle Höhe des sichtbaren Bereichs einnimmt */
+}
+
+.page-layout {
+    display: grid; /* Aktiviert das CSS-Grid-Layout für den Hauptcontainer */
+    grid-template-columns: 280px 1fr 280px; /* Definiert 3 Spalten: 280px links, restlicher Platz mittig, 280px rechts */
+    grid-template-rows: max-content max-content auto; /* Definiert 3 Zeilen: Die ersten beiden so hoch wie ihr Inhalt, die dritte nimmt den Rest ein */
+    gap: 24px; /* Setzt den Abstand zwischen den Grid-Elementen auf 24 Pixel */
+    padding: 0 24px 24px; /* Setzt die Innenabstände: oben 0, rechts/links 24px, unten 24px */
+    align-items: start; /* Richtet die Elemente am oberen Rand der jeweiligen Grid-Zelle aus */
+}
+
+/* ==========================================================================
+   Platzierung im Grid
+   ========================================================================== */
+
+#class-layout {
+    grid-column: 1; /* Platziert das Element in der ersten Spalte des Grids */
+    grid-row: 1; /* Platziert das Element in der ersten Zeile des Grids */
+}
+
+#plan-layout {
+    grid-column: 2; /* Platziert das Element in der zweiten Spalte des Grids */
+    grid-row: 1 / span 3; /* Lässt das Element in der ersten Zeile starten und sich über alle 3 Zeilen erstrecken */
+    min-width: 0; /* Verhindert, dass das Grid-Element über seine Zelle hinauswächst (wichtig bei Grid) */
+}
+
+#exam-layout {
+    grid-column: 3; /* Platziert das Element in der dritten Spalte des Grids */
+    grid-row: 1; /* Platziert das Element in der ersten Zeile des Grids */
+}
+
+#appointment-layout {
+    grid-column: 3; /* Platziert das Element in der dritten Spalte des Grids */
+    grid-row: 2; /* Platziert das Element in der zweiten Zeile des Grids */
+}
+
+@media (min-width: 1501px) {
+    .page-layout {
+        grid-template-rows: max-content max-content max-content auto;
+    }
+
+    #class-layout,
+    #exam-layout {
+        grid-row: 2;
+    }
+
+    #appointment-layout {
+        grid-row: 3;
+    }
+
+    #plan-layout {
+        grid-row: 2 / span 3;
+    }
+}
+
+/* ==========================================================================
+   Karten-Design (Widgets)
+   ========================================================================== */
+
+#class-layout {
+    background: var(--surface-strong); /* Setzt die Hintergrundfarbe der Karten */
+    border: 1px solid var(--line); /* Erzeugt einen 1px dicken, durchgezogenen Rahmen */
+    border-radius: var(--radius-lg); /* Rundet die Ecken der Karten stark ab */
+    box-shadow: var(--shadow-soft); /* Fügt einen weichen Schlagschatten hinzu */
+    padding: 20px; /* Setzt den inneren Abstand auf allen Seiten auf 20 Pixel */
+    display: flex; /* Aktiviert das Flexbox-Layout für den inneren Inhalt */
+    flex-direction: column; /* Ordnet die inneren Elemente untereinander (als Spalte) an */
+}
+
+#class-layout h3,
+#exam-layout h3,
+#appointment-layout h3 {
+    font-size: 18px; /* Setzt die Schriftgröße der Überschriften auf 18 Pixel */
+    font-weight: 600; /* Macht die Schrift der Überschriften halbfett */
+    margin-bottom: 14px; /* Setzt den unteren Außenabstand auf 14 Pixel */
+    color: var(--text); /* Setzt die Textfarbe auf die definierte Standard-Textfarbe */
+}
+
+#classes {
+    width: 100%; /* Lässt das Dropdown-Feld die volle Breite des Eltern-Elements einnehmen */
+    padding: 12px 14px; /* Setzt innere Abstände von 12px (oben/unten) und 14px (links/rechts) */
+    border: 1px solid var(--line); /* Setzt einen 1px dicken Rahmen */
+    border-radius: var(--radius-sm); /* Rundet die Ecken leicht ab */
+    background-color: #fff; /* Setzt die Hintergrundfarbe auf Weiß */
+    color: var(--text); /* Setzt die Textfarbe für die Auswahl */
+    font-size: 15px; /* Setzt die Schriftgröße auf 15 Pixel */
+    outline: none; /* Entfernt den Standard-Fokus-Rahmen des Browsers */
+    transition: border-color 0.2s ease, box-shadow 0.2s ease; /* Fügt einen weichen Übergang für Rahmen und Schatten hinzu */
+}
+
+#classes:focus {
+    border-color: var(--primary); /* Ändert die Rahmenfarbe beim Fokus (Anklicken) */
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); /* Erzeugt einen weichen, leuchtenden Schatten als Fokus-Indikator */
+}
+
+@media (hover: hover) {
+    #previousWeek:hover,
+    #subsequentWeek:hover,
+    #todayButton:hover {
+        background-color: var(--primary); /* Färbt den Hintergrund der Wochen-Buttons blau beim Darüberfahren */
+        color: white; /* Färbt den Text der Wochen-Buttons weiß beim Darüberfahren */
+        border-color: var(--primary); /* Passt die Rahmenfarbe der Wochen-Buttons beim Darüberfahren an */
+        transform: translateY(-1px); /* Bewegt die Wochen-Buttons beim Darüberfahren minimal nach oben */
+    }
+}
+
+/* ==========================================================================
+   Stundenplan Tabelle
+   ========================================================================== */
+
+table {
+    width: 100%; /* Lässt die Tabelle die volle Breite des Containers ausfüllen */
+    border-collapse: collapse; /* Führt die Rahmen der einzelnen Tabellenzellen zusammen */
+    table-layout: fixed; /* Zwingt die Tabelle zu gleichmäßigen und festen Spaltenbreiten */
+    background: #fff; /* Setzt die Hintergrundfarbe der Tabelle auf Weiß */
+}
+
+thead tr:first-child {
+    background: linear-gradient(135deg, #f8fbff, #eef5ff); /* Setzt einen leichten blauen Farbverlauf für die oberste Tabellenzeile */
+}
+
+thead tr:nth-child(2) {
+    background-color: #f8fafc; /* Setzt eine hellgraue Hintergrundfarbe für die zweite Kopfzeile */
+}
+
+thead th {
+    border-bottom: 1px solid var(--line); /* Setzt einen unteren Rahmen für die Kopfzellen */
+    color: var(--text); /* Setzt die Textfarbe für die Kopfzellen */
+    font-size: 14px; /* Setzt die Schriftgröße der Kopfzellen auf 14 Pixel */
+    font-weight: 600; /* Macht den Text in den Kopfzellen halbfett */
+    padding: 14px 10px; /* Setzt den inneren Abstand in den Kopfzellen: 14px oben/unten, 10px links/rechts */
+    text-align: center; /* Zentriert den Text in den Kopfzellen */
+}
+
+#group-headers th {
+    background-color: #f1f5f9; /* Setzt eine leicht dunklere graue Hintergrundfarbe für diese spezifischen Kopfzellen */
+    color: var(--muted); /* Macht den Text in diesen Kopfzellen gedämpft */
+    font-size: 13px; /* Setzt die Schriftgröße auf 13 Pixel */
+    font-weight: 500; /* Setzt die Schriftstärke auf mittel (medium) */
+    padding: 10px 8px; /* Setzt den inneren Abstand auf 10px oben/unten und 8px links/rechts */
+    border-bottom: 1px solid var(--line); /* Zieht eine Rahmenlinie nach unten */
+}
+
+tbody td {
+    border: 1px solid var(--line-soft); /* Zieht dünne Rahmen um alle normalen Tabellenzellen */
+    padding: 10px 8px; /* Setzt den inneren Abstand in den Zellen auf 10px oben/unten und 8px links/rechts */
+    vertical-align: middle; /* Zentriert den Inhalt der Zellen vertikal */
+    font-size: 14px; /* Setzt die Schriftgröße in den Zellen auf 14 Pixel */
+    color: var(--text); /* Verwendet die Standard-Textfarbe in den Zellen */
+    background-color: #fff; /* Setzt den Hintergrund der normalen Zellen auf Weiß */
+    word-wrap: break-word; /* Bricht lange Wörter um, damit sie nicht aus der Zelle hinausragen */
+}
+
+tbody tr:nth-child(even) td {
+    background-color: #fcfdff; /* Färbt jede zweite Zeile leicht bläulich/grau für bessere Lesbarkeit */
+}
+
+tbody td:first-child,
+thead tr:nth-child(3) th:first-child {
+    font-weight: 600; /* Macht die erste Spalte (meist Uhrzeiten) halbfett */
+    background-color: #f8fafc; /* Verleiht der ersten Spalte einen hellgrauen Hintergrund */
+    color: var(--muted); /* Setzt die Textfarbe der ersten Spalte auf gedämpft */
+    width: 110px; /* Legt die Breite der ersten Spalte fest auf 110 Pixel */
+    position: sticky; /* Lässt die Spalte beim horizontalen Scrollen an Ort und Stelle "kleben" */
+    left: 0; /* Fixiert die klebende Spalte ganz links */
+    z-index: 10; /* Sorgt dafür, dass die erste Spalte immer über dem restlichen Inhalt schwebt */
+    box-shadow: 2px 0 5px -2px rgba(0, 0, 0, 0.15); /* Erzeugt einen Schatten nach rechts für einen Tiefeneffekt */
+    border: 0px
+}
+
+#previousWeek,
+#subsequentWeek,
+#todayButton {
+    border: 1px solid var(--line); /* Zieht einen Rahmen um die Navigations-Buttons (vor/zurück) */
+    background: #fff; /* Setzt die Hintergrundfarbe der Buttons auf Weiß */
+    color: var(--text); /* Setzt die Textfarbe der Buttons */
+    height: 36px; /* Legt die Höhe der Buttons auf 36 Pixel fest */
+    border-radius: 999px; /* Macht die Buttons komplett rund */
+    cursor: pointer; /* Ändert den Mauszeiger beim Darüberfahren zu einer Hand */
+    font-size: 18px; /* Setzt die Schriftgröße der Icons/Pfeile im Button auf 18 Pixel */
+    font-weight: 700; /* Macht das Icon/den Text im Button fett */
+    transition: all 0.2s ease; /* Fügt einen fließenden Übergang für alle Änderungen (Hover, Klick) hinzu */
+}
+
+#previousWeek,
+#subsequentWeek {
+    width: 36px; /* Legt die Breite der Buttons auf 36 Pixel fest */
+}
+
+#todayButton {
+    width: auto;
+    padding: 0 14px;
+    font-size: 14px;
+}
+
+#previousWeek:active,
+#subsequentWeek:active,
+#todayButton:active {
+    background-color: var(--primary); /* Ändert die Hintergrundfarbe im Moment des Klickens zur Primärfarbe */
+    color: white; /* Ändert die Textfarbe beim Klicken auf Weiß */
+    border-color: var(--primary); /* Ändert die Rahmenfarbe beim Klicken */
+    transform: translateY(0); /* Setzt eine eventuelle Verschiebung beim aktiven Klicken zurück */
+}
+
+#dateFrom,
+#dateTo,
+#calendarWeek {
+    font-size: 14px; /* Setzt die Schriftgröße der Datumstexte auf 14 Pixel */
+    font-weight: 600; /* Macht die Datumstexte halbfett */
+    color: var(--text); /* Verwendet die Standard-Textfarbe für das Datum */
+}
+
+#plan tr td:nth-child(4),
+#plan tr td:nth-child(7),
+#plan tr td:nth-child(10),
+#plan tr td:nth-child(13) {
+    border-right: 2px solid #9FC3E6; /* Fügt eine dickere, hellblaue Linie nach bestimmten Tagen ein, um Wochentage zu trennen */
+}
+
+/* ==========================================================================
+   Responsives Design (Mobile)
+   ========================================================================== */
+
+@media (max-width: 1500px) {
+    .page-layout {
+        display: flex; /* Wechselt vom Grid- zum Flexbox-Layout für kleinere Bildschirme */
+        flex-direction: column; /* Ordnet alle Hauptbereiche untereinander an */
+        gap: 16px; /* Reduziert den Abstand zwischen den Bereichen auf 16 Pixel */
+        padding: 0 16px 16px; /* Reduziert die Ränder auf 16 Pixel (außer oben) */
+        align-items: stretch; /* Zieht alle Bereiche auf die volle Breite */
+    }
+
+    .top-scroll-row > div {
+        flex: 0 0 280px; /* Gibt jedem Widget eine feste Breite und verbietet das Wachsen/Schrumpfen */
+        scroll-snap-align: center; /* Lässt die Widgets beim Scrollen zentriert einrasten */
+        min-height: auto; /* Entfernt die zuvor festgelegte Minimalhöhe */
+    }
+
+    .table-wrapper {
+        overflow-x: auto; /* Stellt sicher, dass auch der Wrapper scrollbar ist */
+        width: 100%; /* Setzt die Breite des Wrappers auf 100% */
+    }
+
+    .schedule-table {
+        min-width: 1000px; /* Erzwingt eine Mindestbreite, damit die Tabelle auf Handys nicht gequetscht wird */
+    }
+
+    #class-layout {
+        padding: 12px 14px; /* Reduziert den inneren Abstand der Klassen-Karte für kleinere Bildschirme */
+    }
+
+    #class-layout h3,
+    #exam-layout h3,
+    #appointment-layout h3 {
+        font-size: 16px; /* Verkleinert die Widget-Überschriften */
+        margin-bottom: 8px; /* Verkleinert den Abstand unter den Überschriften */
+    }
+
+    #classes {
+        padding: 8px 10px; /* Verkleinert das Dropdown-Feld für Klassen */
+        font-size: 13px; /* Verkleinert die Schrift im Dropdown-Feld */
+    }
+
+    thead th {
+        font-size: 12px; /* Verkleinert die Schrift in den Kopfzeilen */
+        padding: 8px 4px; /* Verringert die inneren Abstände in den Kopfzeilen */
+    }
+
+    #group-headers th {
+        font-size: 11px; /* Verkleinert die Gruppen-Überschriften in der Tabelle */
+        padding: 6px 4px; /* Verringert die Abstände in den Gruppen-Überschriften */
+    }
+
+    tbody td {
+        font-size: 11px; /* Verkleinert die Schrift in den normalen Tabellenzellen */
+        padding: 6px 4px; /* Verringert die Abstände in den normalen Zellen */
+    }
+
+    tbody td:first-child,
+    thead tr:nth-child(2) th:first-child {
+        width: 72px; /* Macht die festgestellte Uhrzeit-Spalte schmaler */
+    }
+
+    #previousWeek,
+    #subsequentWeek {
+        width: 28px; /* Macht die Buttons zum Wochenwechsel kleiner (28px) */
+        height: 28px; /* Macht die Buttons niedriger (28px) */
+        font-size: 14px; /* Verkleinert die Icons/Pfeile in den Buttons */
+    }
+
+    #todayButton {
+        height: 28px;
+        padding: 0 10px;
+        font-size: 12px;
+    }
+
+    #dateFrom,
+    #dateTo,
+    #calendarWeek {
+        font-size: 12px; /* Verkleinert die Datumsanzeige */
+    }
+}
+
+@media (max-width: 500px) {
+    #class-layout {
+        max-height: 11rem; /* Setzt eine Obergrenze für die Höhe der Klassen-Karte auf kleinen Bildschirmen */
+        min-height: 11rem; /* Erzwingt diese Höhe für Layout-Karten, damit sie einheitlich groß sind */
+    }
+}
+
+/* ==========================================================================
+   Switch für Lehrer-/Schüleransicht
+   ========================================================================== */
+
+.view-mode {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.view-mode span {
+    font-weight: 600;
+    color: var(--muted);
+    transition: color 0.3s ease;
+}

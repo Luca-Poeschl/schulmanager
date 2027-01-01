@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schulmanager - Management</title>
+    <link rel="stylesheet" href="styles/lehrer_management.css">
+    <script src="scripts/lehrer_management.js" type="module"></script>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main class="page-layout">
+        <div id="exam-layout">
+            <div id="exam-selection">
+                <h3>Prüfungsübersicht</h3>
+                <h5>Klasse auswählen</h5> <!-- Option für Allgemein -->
+                <select id="classes"></select>
+            </div>
+            <div id="exam-table">
+                <ul id="exam-list"></ul>
+            </div>
+        </div>
+
+        <div id="schoolyear-layout">
+            <h3 id="schoolyearTitle"></h3>
+            <p id="gradingDeadlineSemester1"></p>
+            <p id="gradingDeadlineSemester2"></p>
+        </div>
+
+        <div id="exam-change-layout">
+            <h3>Prüfung konkretisieren</h3>
+            <p id="changeExamAlert"></p>
+            <label for="test-date">Prüfungsdatum</label>
+            <input type="date" id="test-date">
+            <label for="test-roomnumber">Raumnummer</label>
+            <select id="test-roomnumber"></select>
+            <label for="test-start-time">Start-Zeitpunkt</label>
+            <input type="time" id="test-start-time">
+            <label for="test-end-time">End-Zeitpunkt</label>
+            <input type="time" id="test-end-time">
+            <button id="update-test-info">Änderung speichern</button>
+        </div>
+
+        <div id="exam-grade-layout">
+            <h3>Notenerfassung</h3>
+            <p id="changeGradeAlert"></p>
+            <div class="alert alert-danger"></div>
+            <div id="exam-grade-table">
+                <ul id="exam-grade-list"></ul>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

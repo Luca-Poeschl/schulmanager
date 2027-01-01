@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schulmanager - Management</title>
+    <script src="scripts/admin_management.js" type="module"></script>
+    <link rel="stylesheet" href="styles/admin_management.css">
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main class="page-layout">
+        <div id="schoolyearConfiguration">
+            <h3 id="schoolyear"></h3>
+            <label for="gradingDeadlineSemester1">Notenschluss 1. Halbjahr</label>
+            <input type="date" id="gradingDeadlineSemester1">
+            <label for="gradingDeadlineSemester2">Notenschluss 2. Halbjahr</label>
+            <input type="date" id="gradingDeadlineSemester2">
+            <p id="changeSchoolyearAlert"></p>
+            <button id="update-schoolyear">Änderung speichern</button>
+        </div>
+
+        <div id="testCreation">
+            <div id="filterSelection">
+                <h3>Prüfungen erstellen</h3>
+                <label for="test-class">Klasse</label>
+                <select id="test-class"></select>
+                <label for="test-subject">Fach</label>
+                <select id="test-subject"></select>
+                <label for="test-teacher">Lehrer</label>
+                <select id="test-teacher"></select>
+            </div>
+            <div>
+                <p>Prüfungsart</p>
+                <p>1. Halbjahr</p>
+                <p>2. Halbjahr</p>
+            </div>
+            <div>
+                <p>Schulaufgaben</p>
+                <input type="number" id="countMajorSemester1">
+                <input type="number" id="countMajorSemester2">
+            </div>
+            <div>
+                <p>Kurzarbeiten</p>
+                <input type="number" id="countMinorSemester1">
+                <input type="number" id="countMinorSemester2">
+            </div>
+
+            <p id="changeExamAlert"></p>
+            <button id="update-tests">Änderung speichern</button>
+        </div>
+    </main>
+</body>
+
+</html>

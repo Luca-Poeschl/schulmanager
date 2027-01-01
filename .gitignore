@@ -1,0 +1,48 @@
+﻿# Default ignored files
+/shelf/
+/workspace.xml
+
+# Rider ignored files
+/contentModel.xml
+/projectSettingsUpdater.xml
+/.idea.schulmanager.iml
+/modules.xml
+
+# Editor-based HTTP Client requests
+/httpRequests/
+
+# Datasource local storage ignored files
+/dataSources/
+/dataSources.local.xml
+
+## .NET
+bin/
+obj/
+
+## NuGet
+project.assets.json
+project.nuget.cache
+project.packagespec.json
+*.nuget.g.props
+*.nuget.g.targets
+*.nuget.dgspec.json
+
+## Build artifacts
+*.AssemblyInfo.cs
+*.AssemblyInfoInputs.cache
+*.assets.cache
+*.AssemblyReference.cache
+
+## Rider
+.idea/
+.env
+rider.project.*
+*.GeneratedMSBuildEditorConfig.editorconfig
+Backend/Schulmanager/Schulmanager.WS/.env
+
+## SQL Workbench
+*.mbw.bak
+
+## Dia
+*.dia~
+*.dia.autosave

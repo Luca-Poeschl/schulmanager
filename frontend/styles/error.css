@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Error Layout
+   ========================================================================== */
+
+/* Haupt-Container für die Fehlerseite, zentriert die Karte */
+.error-main {
+    min-height: calc(100vh - 100px); /* Berechnet die Mindesthöhe (100% der Bildschirmhöhe minus 100px für den Header) */
+    display: flex; /* Aktiviert das Flexbox-Layout für den Container */
+    align-items: center; /* Zentriert die Fehler-Karte vertikal */
+    justify-content: center; /* Zentriert die Fehler-Karte horizontal */
+    padding: 24px 16px; /* Setzt den inneren Abstand auf 24px oben/unten und 16px rechts/links */
+}
+
+/* ==========================================================================
+   Error Card Komponente
+   ========================================================================== */
+
+/* Die zentrale Karte, die die Fehlermeldung enthält */
+.error-card {
+    width: 100%; /* Lässt die Karte die volle verfügbare Breite nutzen */
+    max-width: 560px; /* Begrenzt die maximale Breite der Karte auf 560 Pixel */
+    background: var(--surface-strong); /* Setzt eine etwas kräftigere Hintergrundfarbe */
+    border: 1px solid var(--line); /* Zieht einen Rahmen in der definierten Linienfarbe */
+    border-radius: var(--radius-lg); /* Rundet die Ecken der Karte stark ab */
+    box-shadow: var(--shadow-soft); /* Fügt der Karte einen weichen Schatten hinzu */
+    padding: 32px 24px; /* Setzt den inneren Abstand in der Karte (32px oben/unten, 24px rechts/links) */
+    text-align: center; /* Zentriert den Text innerhalb der Karte */
+}
+
+/* Warn-Icon oben in der Karte */
+.error-icon {
+    width: 64px; /* Setzt die Breite des Icons auf 64 Pixel */
+    height: 64px; /* Setzt die Höhe des Icons auf 64 Pixel */
+    margin: 0 auto 18px; /* Zentriert das Icon horizontal und setzt 18px Abstand nach unten */
+    border-radius: 999px; /* Macht das Icon perfekt rund */
+    display: flex; /* Nutzt Flexbox zur Zentrierung im Icon */
+    align-items: center; /* Zentriert das Icon-Symbol vertikal */
+    justify-content: center; /* Zentriert das Icon-Symbol horizontal */
+    background: #fee2e2; /* Setzt einen hellroten Hintergrund für das Icon */
+    color: #dc2626; /* Setzt eine dunkelrote Farbe für das Ausrufezeichen */
+    font-size: 32px; /* Setzt die Schriftgröße für das Ausrufezeichen */
+    font-weight: 700; /* Macht das Ausrufezeichen fett */
+
+    /* NEU: Zwingt das Icon, die globalen Vorgaben zu ignorieren */
+    line-height: 1 !important; 
+    font-family: sans-serif;
+}
+
+/* Haupt-Fehlertitel */
+.error-card h1 {
+    font-size: clamp(1.6rem, 3vw, 2.3rem); /* Passt die Schriftgröße dynamisch zwischen 1.6rem und 2.3rem an */
+    font-weight: 800; /* Macht die Überschrift sehr fett */
+    color: var(--text); /* Setzt die Standard-Textfarbe für die Überschrift */
+    margin-bottom: 14px; /* Setzt einen Abstand von 14 Pixeln nach unten */
+    line-height: 1.15; /* Reduziert den Zeilenabstand für große Überschriften */
+}
+
+/* Fehler-Beschreibungstext */
+.error-card p {
+    font-size: 1rem; /* Setzt die Schriftgröße auf den Standardwert */
+    color: var(--muted); /* Setzt eine gedämpfte Textfarbe (grau) */
+    line-height: 1.5; /* Setzt einen angenehmen Zeilenabstand für den Fließtext */
+    word-break: break-word; /* Verhindert, dass lange Wörter oder URLs aus der Box ausbrechen */
+    margin: 0; /* Entfernt den Standard-Außenabstand des Absatzes */
+}
+
+/* ==========================================================================
+   Responsive Design (Mobile Geräte)
+   ========================================================================== */
+
+/* Einstellungen für kleine Bildschirme (bis 700 Pixel Breite) */
+@media (max-width: 700px) {
+    
+    /* Passt den Haupt-Container für kleinere Bildschirme an */
+    .error-main {
+        min-height: calc(100vh - 80px); /* Reduziert den Abzug für den Header auf 80px */
+        padding: 16px 12px; /* Verringert die seitlichen und oberen Abstände */
+        align-items: flex-start; /* Schiebt die Karte auf mobilen Geräten weiter nach oben */
+    }
+
+    /* Passt die Fehler-Karte an */
+    .error-card {
+        padding: 22px 16px; /* Reduziert die inneren Abstände der Karte */
+        border-radius: 14px; /* Reduziert die Abrundung der Ecken etwas */
+    }
+
+    /* Verkleinert das Fehler-Icon */
+    .error-icon {
+        width: 52px; /* Reduziert die Breite des Icons */
+        height: 52px; /* Reduziert die Höhe des Icons */
+        font-size: 26px; /* Verkleinert das Ausrufezeichen im Icon */
+        margin-bottom: 14px; /* Reduziert den Abstand nach unten */
+    }
+
+    /* Verkleinert die Überschrift */
+    .error-card h1 {
+        font-size: 1.4rem; /* Reduziert die Basis-Schriftgröße der Überschrift */
+        margin-bottom: 10px; /* Reduziert den Abstand nach unten */
+    }
+
+    /* Verkleinert den Beschreibungstext */
+    .error-card p {
+        font-size: 0.95rem; /* Reduziert die Schriftgröße leicht für mobile Geräte */
+    }
+}
